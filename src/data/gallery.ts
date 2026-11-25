@@ -1,11 +1,25 @@
-// Substitua por fotos reais (sem rosto de alunos). Deixe src vazio para mostrar o espaço reservado.
+// Fotos de palestras. Nunca usar fotos com rosto de alunos.
+import p1 from "@/assets/photos/palestra_1.jpg.asset.json";
+import p2 from "@/assets/photos/palestra_2.jpg.asset.json";
+import p3 from "@/assets/photos/palestra_3.jpg.asset.json";
+import p4 from "@/assets/photos/palestra_4.jpg.asset.json";
+import p5 from "@/assets/photos/palestra_5.jpg.asset.json";
+import p6 from "@/assets/photos/palestra_6.jpg.asset.json";
+import p7 from "@/assets/photos/palestra_7.jpg.asset.json";
+import p8 from "@/assets/photos/palestra_8.jpg.asset.json";
+import p9 from "@/assets/photos/palestra_9.jpg.asset.json";
+
 export type GalleryItem = { src?: string; alt: string; span: string };
 
+const alt = "Palestra do Projeto Prisma";
 export const gallery: GalleryItem[] = [
-  { alt: "Palestra para famílias em auditório escolar", span: "md:col-span-2 md:row-span-2" },
-  { alt: "Materiais da Missão Prisma sobre a mesa", span: "" },
-  { alt: "Capacitação com professores", span: "md:row-span-2" },
-  { alt: "Dinâmica com alunos do Fundamental 1, vista de costas", span: "" },
-  { alt: "Lilian Jabour conduzindo palestra", span: "md:col-span-2" },
-  { alt: "Quadro com combinados criados pelos alunos", span: "" },
+  { src: p1.url, alt, span: "row-span-2" },
+  { src: p5.url, alt, span: "col-span-2" },
+  { src: p2.url, alt, span: "row-span-2" },
+  { src: p3.url, alt, span: "row-span-2" },
+  { src: p4.url, alt, span: "row-span-2" },
+  { src: p6.url, alt, span: "row-span-2" },
+  { src: p9.url, alt, span: "col-span-2" },
+  { src: p7.url, alt, span: "row-span-2" },
+  { src: p8.url, alt, span: "row-span-2" },
 ];

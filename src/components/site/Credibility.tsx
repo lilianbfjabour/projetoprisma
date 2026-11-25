@@ -1,5 +1,5 @@
 const items = [
-  ["Escolas atendidas", "em SP, MG e RN"],
+  ["Escolas atendidas no Brasil todo", "on-line; presencial em SP e em outros estados sob consulta"],
   ["Milhares de alunos", "alcançados"],
   ["Conduzido por especialista em Direito Digital", "e pesquisadora do CIIDCMIL-USP"],
 ];

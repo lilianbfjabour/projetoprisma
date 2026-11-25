@@ -6,7 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT_EMAIL, waLink } from "@/data/contact";
-import { Marked, PhotoPlaceholder } from "./site/Primitives";
+import { Marked } from "./site/Primitives";
+import lilian from "@/assets/photos/lilian_contato.jpg.asset.json";
 
 const interests = [
   "ECA Digital na Prática Escolar",
@@ -54,7 +55,7 @@ const Contact = () => {
         <div className="lg:col-span-5">
           <p className="label-caps text-plum">Contato</p>
           <h2 className="mt-4 text-4xl font-extrabold leading-tight md:text-5xl">Leve o Prisma para sua <Marked>escola</Marked>.</h2>
-          <PhotoPlaceholder label="Lilian Jabour" className="mt-10 hidden aspect-[4/3] w-full text-foreground lg:flex" />
+          <img src={lilian.url} alt="Lilian Jabour" loading="lazy" className="mt-10 aspect-[4/5] w-full rounded-lg object-cover" />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" variant="outline" className="h-12 border-2 border-primary text-primary">
               <a href={waLink("Olá! Quero levar o Projeto Prisma para minha escola.")} target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>

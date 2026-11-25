@@ -32,4 +32,10 @@ export const press: PressItem[] = [
     date: "jun. 2026",
     url: "https://oglobo.globo.com/brasil/educacao/noticia/2026/06/17/eca-digital-menores-de-16-anos-nao-podem-trabalhar-como-influenciadores-digitais-defende-ministerio-publico-do-trabalho.ghtml",
   },
+  {
+    outlet: "Podcast 1001 Tretas",
+    title: "Educação no século XXI — participação no podcast",
+    date: "",
+    url: "https://youtu.be/mnPG3ZgaSHk",
+  },
 ];
