@@ -2,8 +2,34 @@
 export type PressItem = { outlet: string; title: string; date: string; url: string };
 
 export const press: PressItem[] = [
-  { outlet: "Nome do veículo", title: "Título da matéria ou entrevista sobre ECA Digital nas escolas", date: "mar. 2026", url: "https://example.com" },
-  { outlet: "Nome do veículo", title: "Título da matéria sobre exposição da imagem de crianças nas redes", date: "fev. 2026", url: "https://example.com" },
-  { outlet: "Nome do veículo", title: "Título da entrevista sobre inteligência artificial e infância", date: "dez. 2025", url: "https://example.com" },
-  { outlet: "Nome do veículo", title: "Título do artigo sobre o papel da escola na vida digital dos alunos", date: "out. 2025", url: "https://example.com" },
+  {
+    outlet: "O Povo",
+    title: "Sharenting: quem controla a identidade digital das crianças?",
+    date: "mar. 2026",
+    url: "https://mais.opovo.com.br/reportagens-especiais/infancia-redes-sociais-tecnologia-protecao/2026/03/31/sharenting-quem-controla-a-identidade-digital-das-criancas.html",
+  },
+  {
+    outlet: "GNT",
+    title: "Papo de Segunda — participação como advogada especialista sobre o ECA Digital",
+    date: "out. 2026",
+    url: "https://globoplay.globo.com/v/15027671/",
+  },
+  {
+    outlet: "Exame",
+    title: "Prazo para regularização de perfis de influenciadores mirins termina nesta quinta-feira",
+    date: "jun. 2026",
+    url: "https://exame.com/brasil/prazo-para-regularizacao-de-perfis-de-influenciadores-mirins-termina-nesta-quinta-feira/",
+  },
+  {
+    outlet: "O Globo",
+    title: "ECA Digital: termina hoje prazo para pais de influenciadores mirins obterem autorização judicial para monetizar perfis",
+    date: "jun. 2026",
+    url: "https://oglobo.globo.com/brasil/noticia/2026/06/18/eca-digital-termina-hoje-prazo-para-pais-de-influenciadores-mirins-obterem-autorizacao-judicial-para-monetizar-perfis.ghtml",
+  },
+  {
+    outlet: "O Globo",
+    title: "ECA Digital: menores de 16 anos não podem trabalhar como influenciadores digitais, defende Ministério Público do Trabalho",
+    date: "jun. 2026",
+    url: "https://oglobo.globo.com/brasil/educacao/noticia/2026/06/17/eca-digital-menores-de-16-anos-nao-podem-trabalhar-como-influenciadores-digitais-defende-ministerio-publico-do-trabalho.ghtml",
+  },
 ];
