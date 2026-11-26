@@ -48,3 +48,15 @@ export const Reveal = ({ children, className, as: Tag = "div" }: { children: Rea
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return <Tag ref={ref as any} className={cn("reveal", className)}>{children}</Tag>;
 };
+
+/** Prism: a white beam enters a triangle and leaves split into thin spectrum rays. */
+export const PrismRefraction = ({ className }: { className?: string }) => (
+  <svg aria-hidden viewBox="0 0 420 260" fill="none" className={className}>
+    <line x1="0" y1="150" x2="148" y2="122" stroke="hsl(var(--foreground))" strokeWidth="2" />
+    {["spec-1", "spec-2", "spec-3", "spec-4"].map((c, i) => (
+      <line key={c} x1="232" y1={128 + i * 4} x2="420" y2={96 + i * 34} stroke={`hsl(var(--${c}))`} strokeWidth="3" />
+    ))}
+    <path d="M190 40 L270 190 L110 190 Z" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinejoin="round" fill="hsl(var(--card) / 0.6)" />
+    <line x1="148" y1="122" x2="232" y2="134" stroke="hsl(var(--foreground) / 0.35)" strokeWidth="1.5" />
+  </svg>
+);

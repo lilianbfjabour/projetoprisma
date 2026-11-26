@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { press } from "@/data/press";
 import { Reveal } from "./Primitives";
-import retrato from "@/assets/photos/lilian_quem_conduz.jpg.asset.json";
+import retrato from "@/assets/photos/lilian_retrato.jpg.asset.json";
 
 const About = () => (
   <section id="quem-conduz" className="bg-paper py-20 md:py-28">
