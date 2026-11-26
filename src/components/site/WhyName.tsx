@@ -4,7 +4,7 @@ const WhyName = () => (
     <div className="container grid gap-10 md:grid-cols-12 md:items-center">
       <Reveal className="md:col-span-4">
         <p className="label-caps text-plum">Por que “Prisma”</p>
-        <PrismRefraction className="mt-6 w-full max-w-sm" />
+        <PrismRefraction className="mt-6 w-full max-w-md" />
       </Reveal>
       <Reveal className="md:col-span-8">
         <p className="font-display text-2xl font-extrabold leading-snug md:text-[2.1rem] md:leading-[1.25]">

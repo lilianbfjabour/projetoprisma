@@ -49,14 +49,65 @@ export const Reveal = ({ children, className, as: Tag = "div" }: { children: Rea
   return <Tag ref={ref as any} className={cn("reveal", className)}>{children}</Tag>;
 };
 
-/** Prism: a white beam enters a triangle and leaves split into thin spectrum rays. */
+const SPECTRUM_STOPS = [
+  { h: 262, s: 80, l: 78 },
+  { h: 150, s: 55, l: 70 },
+  { h: 48, s: 95, l: 68 },
+  { h: 335, s: 80, l: 75 },
+];
+
+const spectrumAt = (t: number) => {
+  const p = t * (SPECTRUM_STOPS.length - 1);
+  const i = Math.min(Math.floor(p), SPECTRUM_STOPS.length - 2);
+  const f = p - i;
+  const a = SPECTRUM_STOPS[i];
+  const b = SPECTRUM_STOPS[i + 1];
+  return {
+    h: a.h + (b.h - a.h) * f,
+    s: a.s + (b.s - a.s) * f,
+    l: a.l + (b.l - a.l) * f,
+  };
+};
+
+const RAYS = Array.from({ length: 46 }, (_, i) => {
+  const t = i / 45;
+  const { h, s, l } = spectrumAt(t);
+  const x0 = 10 + t * 9;
+  const y0 = 151 - t * 5;
+  const endY = 42 + t * 186;
+  const cy = 126 + t * 52;
+  return {
+    d: `M${x0} ${y0} Q 208 ${cy}, 418 ${endY}`,
+    color: `hsl(${h.toFixed(1)} ${s.toFixed(0)}% ${l.toFixed(0)}%)`,
+  };
+});
+
+/** Light leaving a prism: a single beam fanning out into a soft spectrum. */
 export const PrismRefraction = ({ className }: { className?: string }) => (
   <svg aria-hidden viewBox="0 0 420 260" fill="none" className={className}>
-    <line x1="0" y1="150" x2="148" y2="122" stroke="hsl(var(--foreground))" strokeWidth="2" />
-    {["spec-1", "spec-2", "spec-3", "spec-4"].map((c, i) => (
-      <line key={c} x1="232" y1={128 + i * 4} x2="420" y2={96 + i * 34} stroke={`hsl(var(--${c}))`} strokeWidth="3" />
-    ))}
-    <path d="M190 40 L270 190 L110 190 Z" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinejoin="round" fill="hsl(var(--card) / 0.6)" />
-    <line x1="148" y1="122" x2="232" y2="134" stroke="hsl(var(--foreground) / 0.35)" strokeWidth="1.5" />
+    <defs>
+      <filter id="prism-glow" x="-25%" y="-40%" width="150%" height="180%">
+        <feGaussianBlur stdDeviation="7" />
+      </filter>
+      <radialGradient id="prism-core" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stopColor="#fff" stopOpacity=".95" />
+        <stop offset="0.45" stopColor="#fff" stopOpacity=".45" />
+        <stop offset="1" stopColor="#fff" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+
+    <g filter="url(#prism-glow)" opacity=".5">
+      {RAYS.map((r, i) => (
+        <path key={`glow-${i}`} d={r.d} stroke={r.color} strokeWidth="13" strokeLinecap="round" />
+      ))}
+    </g>
+
+    <g>
+      {RAYS.map((r, i) => (
+        <path key={`ray-${i}`} d={r.d} stroke={r.color} strokeWidth="3" strokeLinecap="round" opacity=".85" />
+      ))}
+    </g>
+
+    <ellipse cx="16" cy="149" rx="30" ry="22" fill="url(#prism-core)" />
   </svg>
 );
