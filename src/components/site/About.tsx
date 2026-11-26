@@ -1,12 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 import { press } from "@/data/press";
-import { PhotoPlaceholder, Reveal } from "./Primitives";
+import { Reveal } from "./Primitives";
+import retrato from "@/assets/photos/lilian_quem_conduz.jpg.asset.json";
 
 const About = () => (
   <section id="quem-conduz" className="bg-paper py-20 md:py-28">
     <div className="container grid gap-12 md:grid-cols-12 md:items-start">
       <Reveal className="md:col-span-5">
-        <PhotoPlaceholder label="Retrato de Lilian Jabour" className="aspect-[4/5] w-full text-foreground" />
+        <img src={retrato.url} alt="Retrato de Lilian Jabour" loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover" />
       </Reveal>
       <Reveal className="md:col-span-6 md:col-start-7 md:pt-10">
         <p className="label-caps text-plum">Quem conduz</p>
