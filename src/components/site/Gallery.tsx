@@ -1,5 +1,4 @@
 import { gallery } from "@/data/gallery";
-import { cn } from "@/lib/utils";
 import { PhotoPlaceholder } from "./Primitives";
 
 const Gallery = () => (
@@ -7,10 +6,10 @@ const Gallery = () => (
     <div className="container">
       <p className="label-caps text-plum">Galeria</p>
       <h2 id="galeria" className="mt-4 text-3xl font-extrabold md:text-5xl">O Prisma nas escolas</h2>
-      <div className="mt-12 grid auto-rows-[160px] grid-cols-2 gap-3 md:auto-rows-[200px] md:grid-cols-4">
+      <div className="mt-12 columns-2 gap-3 md:columns-3">
         {gallery.map((g, i) => (
-          <figure key={i} className={cn("overflow-hidden rounded-lg", g.span)}>
-            {g.src ? <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover" />
+          <figure key={i} className="mb-3 break-inside-avoid overflow-hidden rounded-lg">
+            {g.src ? <img src={g.src} alt={g.alt} loading="lazy" className="block w-full h-auto" />
               : <PhotoPlaceholder label={g.alt} className="h-full w-full text-foreground" />}
           </figure>
         ))}

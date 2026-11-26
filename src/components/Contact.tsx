@@ -55,7 +55,7 @@ const Contact = () => {
         <div className="lg:col-span-5">
           <p className="label-caps text-plum">Contato</p>
           <h2 className="mt-4 text-4xl font-extrabold leading-tight md:text-5xl">Leve o Prisma para sua <Marked>escola</Marked>.</h2>
-          <img src={lilian.url} alt="Lilian Jabour" loading="lazy" className="mt-10 aspect-[4/5] w-full rounded-lg object-cover" />
+          <img src={lilian.url} alt="Lilian Jabour" loading="lazy" className="mt-10 hidden aspect-[4/5] w-56 rounded-lg object-cover lg:block" />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" variant="outline" className="h-12 border-2 border-primary text-primary">
               <a href={waLink("Olá! Quero levar o Projeto Prisma para minha escola.")} target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
