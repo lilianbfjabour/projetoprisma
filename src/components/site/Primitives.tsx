@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** Hand-drawn marker underline under a word. */
@@ -83,31 +83,51 @@ const RAYS = Array.from({ length: 46 }, (_, i) => {
 });
 
 /** Light leaving a prism: a single beam fanning out into a soft spectrum. */
-export const PrismRefraction = ({ className }: { className?: string }) => (
-  <svg aria-hidden viewBox="0 0 420 260" fill="none" className={className}>
-    <defs>
-      <filter id="prism-glow" x="-25%" y="-40%" width="150%" height="180%">
-        <feGaussianBlur stdDeviation="7" />
-      </filter>
-      <radialGradient id="prism-core" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stopColor="#fff" stopOpacity=".95" />
-        <stop offset="0.45" stopColor="#fff" stopOpacity=".45" />
-        <stop offset="1" stopColor="#fff" stopOpacity="0" />
-      </radialGradient>
-    </defs>
+export const PrismRefraction = ({ className }: { className?: string }) => {
+  const raw = useId();
+  const uid = raw.replace(/[^a-zA-Z0-9_-]/g, "");
+  const glow = `prism-glow-${uid}`;
+  const core = `prism-core-${uid}`;
+  const fade = `prism-fade-${uid}`;
+  const mask = `prism-mask-${uid}`;
+  return (
+    <svg aria-hidden viewBox="0 0 420 260" fill="none" className={className}>
+      <defs>
+        <filter id={glow} x="-25%" y="-40%" width="150%" height="180%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <radialGradient id={core} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#fff" stopOpacity=".95" />
+          <stop offset="0.45" stopColor="#fff" stopOpacity=".45" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        {/* the beam dissolves before the frame, so nothing is cut off in a hard line */}
+        <linearGradient id={fade} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.08" stopColor="#fff" stopOpacity="1" />
+          <stop offset="0.55" stopColor="#fff" stopOpacity="0.85" />
+          <stop offset="0.86" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id={mask}>
+          <rect x="-40" y="-40" width="500" height="340" fill={`url(#${fade})`} />
+        </mask>
+      </defs>
 
-    <g filter="url(#prism-glow)" opacity=".5">
-      {RAYS.map((r, i) => (
-        <path key={`glow-${i}`} d={r.d} stroke={r.color} strokeWidth="13" strokeLinecap="round" />
-      ))}
-    </g>
+      <g mask={`url(#${mask})`}>
+        <g filter={`url(#${glow})`} opacity=".5">
+          {RAYS.map((r, i) => (
+            <path key={`glow-${i}`} d={r.d} stroke={r.color} strokeWidth="13" strokeLinecap="round" />
+          ))}
+        </g>
 
-    <g>
-      {RAYS.map((r, i) => (
-        <path key={`ray-${i}`} d={r.d} stroke={r.color} strokeWidth="3" strokeLinecap="round" opacity=".85" />
-      ))}
-    </g>
+        <g>
+          {RAYS.map((r, i) => (
+            <path key={`ray-${i}`} d={r.d} stroke={r.color} strokeWidth="3" strokeLinecap="round" opacity=".85" />
+          ))}
+        </g>
+      </g>
 
-    <ellipse cx="16" cy="149" rx="30" ry="22" fill="url(#prism-core)" />
-  </svg>
-);
+      <ellipse cx="16" cy="149" rx="30" ry="22" fill={`url(#${core})`} />
+    </svg>
+  );
+};
