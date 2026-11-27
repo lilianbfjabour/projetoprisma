@@ -2,7 +2,7 @@ import prismaLogo from "@/assets/prisma-logo.png";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/data/contact";
 import { SpectrumLine } from "./site/Primitives";
 
-const links = [["#sobre", "Sobre"], ["#palestras", "Palestras"], ["#capacitacoes", "Capacitações"], ["#quem-conduz", "Quem conduz"], ["#contato", "Contato"]];
+const links = [["#sobre", "Sobre"], ["#palestras", "Palestras"], ["#capacitacoes", "Capacitações"], ["#quem-conduz", "Quem conduz"], ["#contato", "Contato"], ["#privacidade", "Política de privacidade"]];
 
 const Footer = () => (
   <footer className="bg-ink text-ink-foreground">
@@ -21,7 +21,7 @@ const Footer = () => (
       </div>
     </div>
     <div className="container border-t border-ink-foreground/15 py-6 text-sm text-ink-muted">
-      <p>© {new Date().getFullYear()} Projeto Prisma. Os dados enviados pelo formulário são usados apenas para responder ao seu contato e não são compartilhados com terceiros.</p>
+      <p>© {new Date().getFullYear()} Projeto Prisma.</p>
     </div>
   </footer>
 );

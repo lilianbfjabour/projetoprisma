@@ -37,6 +37,7 @@
     --spec-2: 150 55% 70%;
     --spec-3: 48 95% 68%;
     --spec-4: 335 80% 75%;
+    --shadow-polaroid: 0 2px 5px hsl(var(--ink) / 0.08);
   }
 }
 
@@ -49,6 +50,7 @@
 }
 
 @layer utilities {
+  .gallery-polaroid { box-shadow: var(--shadow-polaroid); }
   .grid-paper {
     background-image:
       linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
