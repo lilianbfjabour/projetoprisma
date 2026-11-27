@@ -1,8 +1,9 @@
 import prismaLogo from "@/assets/prisma-logo.png";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/data/contact";
 import { SpectrumLine } from "./site/Primitives";
+import { Link } from "react-router-dom";
 
-const links = [["#sobre", "Sobre"], ["#palestras", "Palestras"], ["#capacitacoes", "Capacitações"], ["#quem-conduz", "Quem conduz"], ["#contato", "Contato"], ["#privacidade", "Política de privacidade"]];
+const links = [["/#sobre", "Sobre"], ["/#palestras", "Palestras"], ["/#capacitacoes", "Capacitações"], ["/#quem-conduz", "Quem conduz"], ["/#contato", "Contato"]];
 
 const Footer = () => (
   <footer className="bg-ink text-ink-foreground">
@@ -20,8 +21,9 @@ const Footer = () => (
         <a href={`mailto:${CONTACT_EMAIL}`} className="block text-ink-muted hover:text-ink-foreground">{CONTACT_EMAIL}</a>
       </div>
     </div>
-    <div className="container border-t border-ink-foreground/15 py-6 text-sm text-ink-muted">
+    <div className="container flex flex-wrap items-center justify-between gap-3 border-t border-ink-foreground/15 py-6 text-sm text-ink-muted">
       <p>© {new Date().getFullYear()} Projeto Prisma.</p>
+      <Link to="/politica-de-privacidade" className="hover:text-ink-foreground hover:underline">Política de privacidade</Link>
     </div>
   </footer>
 );

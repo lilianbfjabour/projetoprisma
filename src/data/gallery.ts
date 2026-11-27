@@ -9,17 +9,17 @@ import p7 from "@/assets/photos/palestra_7.jpg.asset.json";
 import p8 from "@/assets/photos/palestra_8.jpg.asset.json";
 import p9 from "@/assets/photos/palestra_9.jpg.asset.json";
 
-export type GalleryItem = { src?: string; alt: string; span: string };
+export type GalleryItem = { src?: string; alt: string; crop: string };
 
 const alt = "Palestra do Projeto Prisma";
 export const gallery: GalleryItem[] = [
-  { src: p1.url, alt, span: "row-span-2" },
-  { src: p5.url, alt, span: "col-span-2" },
-  { src: p2.url, alt, span: "row-span-2" },
-  { src: p3.url, alt, span: "row-span-2" },
-  { src: p4.url, alt, span: "row-span-2" },
-  { src: p6.url, alt, span: "row-span-2" },
-  { src: p9.url, alt, span: "col-span-2" },
-  { src: p7.url, alt, span: "row-span-2" },
-  { src: p8.url, alt, span: "row-span-2" },
+  { src: p1.url, alt, crop: "object-[50%_60%]" },
+  { src: p5.url, alt, crop: "object-[60%_50%]" },
+  { src: p2.url, alt, crop: "object-center" },
+  { src: p3.url, alt, crop: "object-[50%_55%]" },
+  { src: p4.url, alt, crop: "object-[50%_40%]" },
+  { src: p6.url, alt, crop: "object-center" },
+  { src: p9.url, alt, crop: "object-[55%_50%]" },
+  { src: p7.url, alt, crop: "object-[50%_65%]" },
+  { src: p8.url, alt, crop: "object-[50%_25%]" },
 ];

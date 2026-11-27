@@ -1,3 +1,3 @@
 # Project conventions
-- Keep the privacy notice in a dedicated homepage section linked from the footer; document only services actually used and verify hosting analytics settings before updating it.
-- Use uniform polaroid frames with contained images for the gallery so different photo proportions stay aligned without cropping people.
+- Keep the privacy notice on a dedicated page linked discreetly from the footer; document only services actually used and verify hosting analytics settings before updating it.
+- Use uniform, caption-free polaroid frames with square cover images and per-photo focal positions so the gallery stays aligned while preserving the featured person in each crop.

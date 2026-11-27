@@ -8,13 +8,12 @@ import About from "@/components/site/About";
 import Gallery from "@/components/site/Gallery";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import Privacy from "@/components/site/Privacy";
 
 const Index = () => (
   <>
     <Navigation />
     <main>
-      <Hero /><Credibility /><WhyName /><Talks /><Trainings /><About /><Gallery /><Contact /><Privacy />
+      <Hero /><Credibility /><WhyName /><Talks /><Trainings /><About /><Gallery /><Contact />
     </main>
     <Footer />
   </>

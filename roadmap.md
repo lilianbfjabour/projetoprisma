@@ -1,4 +1,5 @@
 # Ajustes solicitados
-- [x] Alinhar a galeria em miniaturas estilo polaroide.
-- [x] Incluir uma seção de política de privacidade e acesso pelo rodapé.
-- [x] Conferir as duas seções no computador e no celular.
+- [ ] Retirar legendas e preencher as polaroides com recortes que preservem a pessoa.
+- [ ] Usar o fundo azul com grid do início na galeria.
+- [ ] Mover a política para uma página própria com link discreto no rodapé.
+- [ ] Conferir fotos e navegação no computador e no celular.

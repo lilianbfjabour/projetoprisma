@@ -4,7 +4,7 @@ const Privacy = () => (
   <section id="privacidade" aria-labelledby="privacidade-titulo" className="scroll-mt-20 border-t border-border bg-paper py-16 md:py-20">
     <div className="container">
       <p className="label-caps text-plum">Privacidade</p>
-      <h2 id="privacidade-titulo" className="mt-4 text-3xl font-extrabold md:text-4xl">Política de privacidade</h2>
+      <h1 id="privacidade-titulo" className="mt-4 text-3xl font-extrabold md:text-4xl">Política de privacidade</h1>
       <p className="mt-4 max-w-3xl text-muted-foreground">Esta política explica como o Projeto Prisma trata informações de contato e dados de navegação neste site. Atualizada em 27 de novembro de 2026.</p>
       <div className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
         <div className="space-y-6">
