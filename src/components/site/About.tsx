@@ -13,7 +13,7 @@ const About = () => (
         <p className="label-caps text-plum">Quem conduz</p>
         <h2 className="mt-4 text-4xl font-extrabold md:text-5xl">Lilian Jabour</h2>
         <p className="mt-6 text-lg leading-relaxed">
-          Advogada especialista em Direito Digital, cibersegurança e proteção de dados, com atuação dedicada à proteção de crianças e adolescentes no ambiente digital. Pesquisadora do CIIDCMIL-USP, fundou o Projeto Prisma a partir de uma convicção: a melhor forma de proteger a infância on-line é educar antes que o problema aconteça.
+          Advogada especialista em Direito Digital, cibersegurança e proteção de dados, com atuação dedicada à proteção de crianças e adolescentes no ambiente digital. Fundou o Projeto Prisma a partir de uma convicção: a melhor forma de proteger a infância on-line é educar antes que o problema aconteça.
         </p>
       </Reveal>
     </div>

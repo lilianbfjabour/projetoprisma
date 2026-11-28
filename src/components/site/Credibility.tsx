@@ -1,7 +1,7 @@
 const items = [
   ["Escolas atendidas no Brasil todo", "on-line; presencial em SP e em outros estados sob consulta"],
   ["Milhares de alunos", "alcançados"],
-  ["Conduzido por especialista em Direito Digital", "e pesquisadora do CIIDCMIL-USP"],
+  ["Conduzido por especialista em Direito Digital", "e em proteção de crianças e adolescentes on-line"],
 ];
 const Credibility = () => (
   <section aria-label="Credibilidade" className="border-b border-border bg-paper">
