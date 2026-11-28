@@ -1,107 +1,49 @@
 name: Deploy to GitHub Pages
 
-# Copia o site publicado em projetoprisma.lovable.app e publica em www.projetoprisma.com.br.
-# Roda a cada hora, a cada push e manualmente (Actions > Run workflow).
+# Gera o site a partir do código deste repositório e publica em www.projetoprisma.com.br.
+# Roda a cada alteração na branch main e também manualmente (Actions > Run workflow).
 on:
   push:
     branches:
       - main
   workflow_dispatch:
-  schedule:
-    - cron: "23 * * * *"
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
 
     steps:
+      - uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Copiar o site publicado no Lovable
+      - name: Guardar no repositório as fotos que ainda estão só no Lovable
         run: |
-          mkdir -p dist
-          cat > mirror.mjs <<'EOF'
-          // Copia o site publicado no Lovable (SPA do Vite) para uma pasta estatica.
-          import fs from 'node:fs/promises';
-          import path from 'node:path';
+          node scripts/baixar-fotos.mjs
+          if [ -n "$(git status --porcelain public)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public
+            git commit -m "Guarda as fotos do site no repositório"
+            git push origin HEAD:main
+          fi
 
-          const [, , base, out] = process.argv;
-          const origin = new URL(base).origin;
-          const queue = ['/', '/robots.txt', '/favicon.ico', '/sitemap.xml', '/site.webmanifest', '/manifest.json'];
-          const optional = new Set(queue.slice(1));
-          const seen = new Set();
-          const TEXT = /\.(html?|m?js|css|json|svg|txt|xml|webmanifest)$/i;
-          const FILE = /\.(png|jpe?g|webp|gif|svg|avif|ico|woff2?|ttf|otf|eot|mp4|webm|mp3|pdf|json|css|m?js|txt|xml|webmanifest)$/i;
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
 
-          function findRefs(text, fromPath) {
-            const out = new Set();
-            const patterns = [
-              /(?:src|href|content)\s*=\s*["']([^"'#?]+)/gi,
-              /url\(\s*["']?([^"')?#]+)/gi,
-              /["'`]((?:\.{0,2}\/)?[\w\-./@]+\.(?:png|jpe?g|webp|gif|svg|avif|ico|woff2?|ttf|otf|eot|mp4|webm|mp3|pdf|css|m?js))["'`]/gi,
-            ];
-            for (const re of patterns) {
-              let m;
-              while ((m = re.exec(text))) {
-                const ref = m[1].trim();
-                if (!ref || ref.startsWith('data:') || ref.startsWith('#') || ref.startsWith('mailto:')) continue;
-                let u;
-                try { u = new URL(ref, origin + fromPath); } catch { continue; }
-                if (u.origin !== origin) continue;
-                if (u.pathname === '/' || FILE.test(u.pathname)) out.add(decodeURI(u.pathname));
-              }
-            }
-            return out;
-          }
-
-          async function save(p, buf) {
-            const rel = p.endsWith('/') ? p + 'index.html' : p;
-            const file = path.join(out, rel);
-            await fs.mkdir(path.dirname(file), { recursive: true });
-            await fs.writeFile(file, buf);
-          }
-
-          let jsCount = 0;
-          while (queue.length) {
-            const p = queue.shift();
-            if (seen.has(p)) continue;
-            seen.add(p);
-            const res = await fetch(origin + encodeURI(p), { redirect: 'follow', headers: { 'user-agent': 'projetoprisma-mirror' } });
-            if (!res.ok) {
-              if (p === '/') throw new Error(`Falha ao baixar a pagina inicial: HTTP ${res.status}`);
-              console.log(`ignorado ${p} (HTTP ${res.status})`);
-              continue;
-            }
-            const buf = Buffer.from(await res.arrayBuffer());
-            await save(p, buf);
-            if (/\.m?js$/i.test(p)) jsCount++;
-            const type = res.headers.get('content-type') || '';
-            if (p === '/' || TEXT.test(p) || /text|javascript|json|xml/.test(type)) {
-              for (const r of findRefs(buf.toString('utf8'), p)) if (!seen.has(r)) queue.push(r);
-            }
-            console.log(`ok ${p}`);
-          }
-
-          const index = await fs.readFile(path.join(out, 'index.html'), 'utf8');
-          if (!index.includes('id="root"') || jsCount === 0) {
-            throw new Error('A copia nao parece um site valido; nada sera publicado.');
-          }
-          await fs.writeFile(path.join(out, '404.html'), index); // rotas da SPA
-          await fs.writeFile(path.join(out, '.nojekyll'), '');
-          console.log(`Copia concluida: ${seen.size} caminhos verificados, ${jsCount} arquivos JS.`);
-          EOF
-          node mirror.mjs https://projetoprisma.lovable.app dist
+      - name: Build (gera as páginas prontas para o Google e o sitemap)
+        run: npm run build:site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
