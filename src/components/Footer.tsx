@@ -20,6 +20,12 @@ const Footer = () => (
       <div className="space-y-2 md:col-span-4">
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="block hover:underline">@prismaeducacaodigital</a>
         <a href="/#contato" className="block text-ink-muted hover:text-ink-foreground">Fale conosco</a>
+        <address className="pt-4 text-sm not-italic leading-relaxed text-ink-muted">
+          Avenida Paulista, 1636<br />
+          Conjunto 4, pavimento 15<br />
+          Bela Vista, São Paulo – SP<br />
+          CEP 01310-200
+        </address>
       </div>
     </div>
     <div className="container flex flex-wrap items-center justify-between gap-3 border-t border-ink-foreground/15 py-6 text-sm text-ink-muted">
