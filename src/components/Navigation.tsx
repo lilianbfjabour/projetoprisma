@@ -2,12 +2,14 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import prismaLogo from "@/assets/prisma-logo.png";
+import { articles } from "@/lib/articles";
 
 const links = [
   { href: "#sobre", label: "Sobre" },
   { href: "#palestras", label: "Palestras" },
   { href: "#capacitacoes", label: "Capacitações" },
   { href: "#quem-conduz", label: "Quem conduz" },
+  ...(articles.length > 0 ? [{ href: "/artigos", label: "Artigos" }] : []),
   { href: "#contato", label: "Contato" },
 ];
 

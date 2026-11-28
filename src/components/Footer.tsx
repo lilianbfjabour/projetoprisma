@@ -2,8 +2,9 @@ import prismaLogo from "@/assets/prisma-logo.png";
 import { INSTAGRAM_URL } from "@/data/contact";
 import { SpectrumLine } from "./site/Primitives";
 import { Link } from "react-router-dom";
+import { articles } from "@/lib/articles";
 
-const links = [["/#sobre", "Sobre"], ["/#palestras", "Palestras"], ["/#capacitacoes", "Capacitações"], ["/#quem-conduz", "Quem conduz"], ["/#contato", "Contato"]];
+const links = [["/#sobre", "Sobre"], ["/#palestras", "Palestras"], ["/#capacitacoes", "Capacitações"], ["/#quem-conduz", "Quem conduz"], ...(articles.length > 0 ? [["/artigos", "Artigos"]] : []), ["/#contato", "Contato"]];
 
 const Footer = () => (
   <footer className="bg-ink text-ink-foreground">
@@ -21,6 +22,7 @@ const Footer = () => (
       </nav>
       <div className="space-y-2 md:col-span-4">
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="block hover:underline">@prismaeducacaodigital</a>
+        <a href="https://www.instagram.com/lilianjabour" target="_blank" rel="noopener noreferrer" className="block hover:underline">@lilianjabour</a>
         <a href="/#contato" className="block text-ink-muted hover:text-ink-foreground">Fale conosco</a>
         <address className="pt-4 text-sm not-italic leading-relaxed text-ink-muted">
           Avenida Paulista, 1636<br />
