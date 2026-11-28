@@ -11,6 +11,8 @@ const Footer = () => (
       <div className="md:col-span-5">
         <div className="inline-block rounded-md bg-paper p-2"><img src={prismaLogo} alt="Projeto Prisma" className="h-12 w-auto" /></div>
         <p className="mt-6 font-display text-xl font-extrabold">Projeto Prisma</p>
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-muted">PRISMA TREINAMENTO EM DESENVOLVIMENTO PESSOAL LTDA</p>
+        <p className="mt-2 text-sm text-ink-muted">CNPJ: 63.783.184/0001-23</p>
         <p className="mt-3 font-hand text-3xl">O prisma nasce da luz</p>
         <SpectrumLine className="mt-4" />
       </div>
