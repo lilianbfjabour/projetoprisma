@@ -1,23 +1,28 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import PageShell from "@/components/site/PageShell";
+import { useSeo } from "@/lib/seo";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+  useSeo({
+    title: "Página não encontrada | Projeto Prisma",
+    description: "A página procurada não existe ou mudou de endereço.",
+    path: "/404",
+    noindex: true,
+  });
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <PageShell>
+      <section className="bg-paper py-24 md:py-32">
+        <div className="container max-w-2xl">
+          <p className="label-caps text-plum">Erro 404</p>
+          <h1 className="mt-4 text-4xl font-extrabold md:text-5xl">Esta página não existe ou mudou de endereço.</h1>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg"><Link to="/">Ir para o início</Link></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/artigos">Ver os artigos</Link></Button>
+          </div>
+        </div>
+      </section>
+    </PageShell>
   );
 };
 
