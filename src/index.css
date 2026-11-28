@@ -2,161 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 15%;
-
+    --background: 45 29% 97%;
+    --foreground: 240 28% 14%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 15%;
-
+    --card-foreground: 240 28% 14%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 15%;
-
-    --primary: 207 69% 43%;
+    --popover-foreground: 240 28% 14%;
+    --primary: 249 67% 52%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 73% 23%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
-
-    --accent: 320 76% 48%;
+    --secondary: 251 67% 95%;
+    --secondary-foreground: 240 28% 14%;
+    --muted: 251 40% 93%;
+    --muted-foreground: 240 12% 36%;
+    --accent: 278 53% 36%;
     --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
+    --border: 245 20% 86%;
+    --input: 245 20% 80%;
+    --ring: 249 67% 52%;
+    --radius: 0.5rem;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 207 69% 43%;
+    --ink: 242 47% 15%;
+    --ink-foreground: 0 0% 100%;
+    --ink-muted: 245 30% 78%;
+    --lilac: 251 67% 95%;
+    --paper: 45 29% 97%;
+    --plum: 278 53% 36%;
 
-    --radius: 0.75rem;
-    
-    /* Brand colors from logo */
-    --cyan: 186 94% 57%;
-    --green: 152 68% 62%;
-    --yellow: 48 100% 67%;
-    --magenta: 320 76% 48%;
-    
-    /* Prismatic gradients */
-    --gradient-prisma: linear-gradient(135deg, hsl(207 69% 43%), hsl(186 94% 57%), hsl(320 76% 48%), hsl(48 100% 67%));
-    --gradient-hero: linear-gradient(180deg, hsl(207 69% 98%), hsl(0 0% 100%));
-    --gradient-subtle: linear-gradient(135deg, hsl(207 69% 98%), hsl(0 0% 100%));
-    
-    /* Shadows */
-    --shadow-prisma: 0 10px 40px -10px hsl(207 69% 43% / 0.3);
-    --shadow-card: 0 4px 20px -4px hsl(240 10% 15% / 0.08);
-    
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 240 10% 8%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 10% 10%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 10%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 207 69% 53%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 73% 33%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 240 5% 20%;
-    --muted-foreground: 240 5% 65%;
-
-    --accent: 320 76% 58%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 240 5% 20%;
-    --input: 240 5% 20%;
-    --ring: 207 69% 53%;
-    
-    --cyan: 186 94% 67%;
-    --green: 152 68% 72%;
-    --yellow: 48 100% 77%;
-    --magenta: 320 76% 58%;
-    
-    --gradient-prisma: linear-gradient(135deg, hsl(207 69% 53%), hsl(186 94% 67%), hsl(320 76% 58%), hsl(48 100% 77%));
-    --gradient-hero: linear-gradient(180deg, hsl(240 10% 8%), hsl(207 69% 12%));
-    --gradient-subtle: linear-gradient(135deg, hsl(240 10% 10%), hsl(240 10% 15%));
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* spectrum — thin details only */
+    --spec-1: 262 80% 78%;
+    --spec-2: 150 55% 70%;
+    --spec-3: 48 95% 68%;
+    --spec-4: 335 80% 75%;
+    --shadow-polaroid: 0 2px 5px hsl(var(--ink) / 0.08);
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-size: 1.0625rem; }
+  h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
 }
 
 @layer utilities {
-  .prisma-glow {
-    animation: prisma-glow 3s ease-in-out infinite;
+  .gallery-polaroid { box-shadow: var(--shadow-polaroid); }
+  .grid-paper {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
-  
-  @keyframes prisma-glow {
-    0%, 100% {
-      box-shadow: 0 0 20px hsl(207 69% 43% / 0.3), 0 0 40px hsl(186 94% 57% / 0.2);
-    }
-    50% {
-      box-shadow: 0 0 30px hsl(186 94% 57% / 0.4), 0 0 60px hsl(320 76% 48% / 0.3);
-    }
+  .grid-paper-dark {
+    background-image:
+      linear-gradient(hsl(0 0% 100% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(0 0% 100% / 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
-  
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-in-out;
-  }
-  
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  .label-caps { @apply font-narrow uppercase tracking-[0.14em] text-sm font-semibold; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 }

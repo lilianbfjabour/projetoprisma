@@ -1,25 +1,21 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import WhyPrisma from "@/components/WhyPrisma";
-import Methodology from "@/components/Methodology";
-import Results from "@/components/Results";
+import Credibility from "@/components/site/Credibility";
+import WhyName from "@/components/site/WhyName";
+import Talks from "@/components/site/Talks";
+import Trainings from "@/components/site/Trainings";
+import About from "@/components/site/About";
+import Gallery from "@/components/site/Gallery";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
-const Index = () => {
-  return (
-    <main className="min-h-screen">
-      <Navigation />
-      <Hero />
-      <About />
-      <WhyPrisma />
-      <Methodology />
-      <Results />
-      <Contact />
-      <Footer />
+const Index = () => (
+  <>
+    <Navigation />
+    <main>
+      <Hero /><Credibility /><WhyName /><Talks /><Trainings /><About /><Gallery /><Contact />
     </main>
-  );
-};
-
+    <Footer />
+  </>
+);
 export default Index;
