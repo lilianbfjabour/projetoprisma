@@ -68,3 +68,18 @@
   .reveal.is-visible { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 }
+
+/* Texto dos artigos */
+@layer components {
+  .artigo-corpo { @apply text-lg leading-[1.8] text-foreground; }
+  .artigo-corpo > * + * { @apply mt-6; }
+  .artigo-corpo h2 { @apply mt-14 text-3xl font-extrabold leading-snug; }
+  .artigo-corpo h3 { @apply mt-10 text-2xl font-bold leading-snug; }
+  .artigo-corpo a { @apply text-primary underline underline-offset-4; }
+  .artigo-corpo strong { @apply font-semibold; }
+  .artigo-corpo blockquote { @apply border-l-4 border-spec-3 pl-6 font-display text-2xl font-bold leading-snug; }
+  .artigo-corpo ul { @apply list-disc space-y-2 pl-6; }
+  .artigo-corpo ol { @apply list-decimal space-y-2 pl-6; }
+  .artigo-corpo hr { @apply my-12 border-border; }
+  .artigo-corpo img { @apply rounded-lg; }
+}
