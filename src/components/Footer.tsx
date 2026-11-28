@@ -1,5 +1,5 @@
 import prismaLogo from "@/assets/prisma-logo.png";
-import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/data/contact";
+import { INSTAGRAM_URL } from "@/data/contact";
 import { SpectrumLine } from "./site/Primitives";
 import { Link } from "react-router-dom";
 
@@ -10,7 +10,8 @@ const Footer = () => (
     <div className="container grid gap-10 py-16 md:grid-cols-12">
       <div className="md:col-span-5">
         <div className="inline-block rounded-md bg-paper p-2"><img src={prismaLogo} alt="Projeto Prisma" className="h-12 w-auto" /></div>
-        <p className="mt-6 font-hand text-3xl">O prisma nasce da luz</p>
+        <p className="mt-6 font-display text-xl font-extrabold">Projeto Prisma</p>
+        <p className="mt-3 font-hand text-3xl">O prisma nasce da luz</p>
         <SpectrumLine className="mt-4" />
       </div>
       <nav aria-label="Rodapé" className="md:col-span-3">
@@ -18,7 +19,7 @@ const Footer = () => (
       </nav>
       <div className="space-y-2 md:col-span-4">
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="block hover:underline">@prismaeducacaodigital</a>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="block text-ink-muted hover:text-ink-foreground">{CONTACT_EMAIL}</a>
+        <a href="/#contato" className="block text-ink-muted hover:text-ink-foreground">Fale conosco</a>
       </div>
     </div>
     <div className="container flex flex-wrap items-center justify-between gap-3 border-t border-ink-foreground/15 py-6 text-sm text-ink-muted">

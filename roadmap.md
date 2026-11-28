@@ -1,5 +1,6 @@
 # Ajustes solicitados
-- [x] Retirar legendas e preencher as polaroides com recortes que preservem a pessoa.
-- [x] Usar o fundo azul com grid do início na galeria.
-- [x] Mover a política para uma página própria com link discreto no rodapé.
-- [x] Conferir fotos e navegação no computador e no celular.
+- [x] Retirar o e-mail do rodapé, mantendo acesso por Fale conosco.
+- [x] Incluir o nome Projeto Prisma no rodapé.
+- [ ] Incluir CNPJ — aguardando o número informado pela usuária.
+- [ ] Incluir endereço — aguardando o endereço informado pela usuária.
+- [x] Conferir o rodapé e o link Fale conosco.
